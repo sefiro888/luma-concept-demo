@@ -1,0 +1,121 @@
+/* Lumá Concept · redes: escaparate de historias + botón flotante de Instagram (común a V1 y V2) */
+
+/* ---------- filas de círculos (fichas de servicio): sin barra de desplazamiento y con bordes difuminados ---------- */
+.st-row{scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.st-row::-webkit-scrollbar{display:none}
+.st-row--c{-webkit-mask:none;mask:none}
+.st-c__ring{position:relative}
+.st-c:hover .st-c__ring,.st-c.is-live .st-c__ring{animation:stspin 3s linear infinite}
+.st-c:hover .st-c__ring img,.st-c.is-live .st-c__ring img{animation:stspin 3s linear infinite reverse}
+@keyframes stspin{to{rotate:360deg}}
+
+/* ---------- escaparate ---------- */
+.st-stage-sec{overflow:hidden}
+.st-stage{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.st-stage__ph{position:relative;display:grid;justify-items:center;gap:16px}
+.st-stage__glow{position:absolute;inset:8% -14% 14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 38%,transparent),transparent);filter:blur(30px);z-index:0;animation:stglow 6s ease-in-out infinite}
+@keyframes stglow{50%{transform:scale(1.08);opacity:.7}}
+.st-stage__hint{position:relative;margin:0;font-size:12.5px;letter-spacing:.08em;color:var(--ink-3)}
+
+.st-ph{position:relative;z-index:1;width:100%;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:#0d0c0a;border:9px solid #141310;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--gold) 55%,transparent),0 50px 90px -40px rgba(20,18,10,.75),0 18px 40px -20px rgba(20,18,10,.5);cursor:pointer;transform:rotate(-2.5deg);transition:transform .7s var(--ease)}
+.st-ph:hover{transform:rotate(0) translateY(-6px)}
+.st-ph::before{content:"";position:absolute;top:8px;left:50%;width:34%;height:20px;margin-left:-17%;border-radius:12px;background:#141310;z-index:5}
+.st-ph__media,.st-ph__media img,.st-ph__media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-ph__media img,.st-ph__media video{transition:opacity .5s ease}
+.st-ph__media video{opacity:0}.st-ph.has-v .st-ph__media video{opacity:1}
+.st-ph__media::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 22%,transparent 62%,rgba(0,0,0,.65))}
+.st-ph.swap .st-ph__media img,.st-ph.swap .st-ph__media video{opacity:0}
+.st-ph__bars{position:absolute;top:36px;left:12px;right:12px;display:flex;gap:4px;z-index:4}
+.st-ph__bars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.st-ph__bars i b{display:block;height:100%;width:0;background:#fff}
+.st-ph__bars i.done b{width:100%}
+.st-ph__head{position:absolute;top:48px;left:12px;right:12px;z-index:4;display:flex;align-items:center;gap:9px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.st-ph__head img{width:34px;height:34px;border-radius:50%;object-fit:cover;padding:2px;background:linear-gradient(45deg,#FEDA75,#FA7E1E,#D62976,#962FBF,#4F5BD5)}
+.st-ph__head div{flex:1;display:grid;line-height:1.2;min-width:0}
+.st-ph__head b{font:600 13.5px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-ph__head small{font-size:11.5px;opacity:.85}
+.st-ph__tag{font:600 9.5px var(--f-body);letter-spacing:.16em;text-transform:uppercase;padding:5px 8px;border-radius:20px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.st-ph__open{position:absolute;left:14px;right:14px;bottom:16px;z-index:4;padding:13px 16px;border-radius:30px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 13px var(--f-body);letter-spacing:.04em;transition:background .3s}
+.st-ph__open:hover{background:rgba(255,255,255,.28)}
+.st-ph__nav{position:absolute;inset:auto 0 50%;z-index:4;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.st-ph__nav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;font-size:22px;line-height:1;opacity:0;transition:opacity .3s}
+.st-ph:hover .st-ph__nav button{opacity:1}
+
+.st-stats{list-style:none;margin:26px 0 0;padding:0;display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap}
+.st-stats li{display:grid;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.st-stats b{font:400 clamp(2rem,3.2vw,2.8rem)/1 var(--f-display);letter-spacing:0;text-transform:none;color:var(--ink);margin-bottom:4px}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
+.st-chips button{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:30px;border:1px solid var(--line-strong);font:400 13px var(--f-body);color:var(--ink-2);transition:background .3s,color .3s,border-color .3s}
+.st-chips button:first-child{padding-left:16px}
+.st-chips img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.st-chips small{font-size:11px;color:var(--ink-3)}
+.st-chips button:hover{border-color:var(--ink-3)}
+.st-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.st-chips button.on small{color:inherit;opacity:.7}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:22px 14px}
+.st-grid .st-c{width:auto}
+.st-grid .st-c[hidden]{display:none}
+.st-grid .st-c.in{animation:stin .5s var(--ease) both}
+@keyframes stin{from{opacity:0;transform:scale(.85)}}
+.st-c.is-live b{color:var(--accent-ink,var(--gold))}
+
+.ig-follow{margin-top:30px;display:inline-flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border-radius:60px;background:var(--card,rgba(255,255,255,.04));border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:0 14px 34px -22px rgba(0,0,0,.45);transition:transform .4s var(--ease),box-shadow .4s}
+.ig-follow:hover{transform:translateY(-3px);box-shadow:0 20px 40px -20px rgba(214,41,118,.55)}
+.ig-follow__ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+.ig-follow__ic svg{width:24px;height:24px}
+.ig-follow b{display:block;font:500 15px var(--f-body)}
+.ig-follow small{font-size:11.5px;color:var(--ink-3)}
+.ig-follow i{font-style:normal;font-size:20px;transition:transform .3s}.ig-follow:hover i{transform:translateX(4px)}
+
+@media (max-width:900px){
+  .st-stage{grid-template-columns:minmax(0,1fr);gap:34px}
+  .st-stage__side{min-width:0}
+  .st-stage__side{order:-1}
+  .st-stage__ph{width:min(300px,78vw);margin:0 auto}
+  .st-stage__hint{display:none}
+  .st-ph{transform:none}
+  .st-ph__nav button{opacity:1}
+  .st-grid{display:flex;overflow-x:auto;gap:14px;margin:0 calc(-1 * var(--gutter,20px));padding:4px var(--gutter,20px) 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .st-grid::-webkit-scrollbar{display:none}
+  .st-grid .st-c{flex:0 0 84px;scroll-snap-align:start}
+  .st-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gutter,20px));margin-right:calc(-1 * var(--gutter,20px));padding:0 var(--gutter,20px)}
+  .st-chips::-webkit-scrollbar{display:none}
+  .st-chips button{flex:0 0 auto}
+  .st-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .st-stats li{font-size:10px;letter-spacing:.08em}
+  .ig-follow{display:flex}
+  .ig-follow small{display:none}
+}
+
+/* ---------- botón flotante de Instagram (gemelo del de WhatsApp) ---------- */
+.fab-ig{position:fixed;right:22px;bottom:150px;z-index:80;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
+  background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%);
+  box-shadow:0 14px 30px -10px rgba(214,36,159,.75),inset 0 1px 1px rgba(255,255,255,.45);
+  opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .4s,transform .35s var(--ease);isolation:isolate}
+.fab-ig.on{opacity:1;pointer-events:auto;transform:none;animation:igwig 7s ease-in-out infinite 6.5s}
+.fab-ig.on:hover{transform:scale(1.1) rotate(6deg);animation:none}
+.fab-ig svg{width:29px;height:29px;position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+/* brillo que cruza el botón */
+.fab-ig::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%) -120% 0/250% 100% no-repeat;animation:igshine 4.5s ease-in-out infinite 1s}
+/* halo que late, con los colores de Instagram */
+.fab-ig::after{content:"";position:absolute;inset:-1px;border-radius:50%;z-index:-1;border:2px solid #E1306C;animation:wa 2.6s ease-out infinite .6s}
+.fab-ig__dot{position:absolute;top:-3px;right:-3px;z-index:3;width:20px;height:20px;border-radius:50%;background:#fff;color:#E1306C;font:12px/20px Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg),0 4px 10px -3px rgba(225,48,108,.6);animation:wadot 2.4s ease-in-out infinite .8s}
+.fab-ig__lbl{position:absolute;right:calc(100% + 12px);top:50%;white-space:nowrap;padding:8px 14px;border-radius:30px;background:var(--bg);color:var(--ink);font:400 13px var(--f-body);box-shadow:0 12px 30px -14px rgba(0,0,0,.45),0 0 0 1px var(--line);opacity:0;transform:translate(8px,-50%);transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
+.fab-ig__lbl b{font-weight:600;background:linear-gradient(90deg,#FA7E1E,#D62976,#962FBF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fab-ig:hover .fab-ig__lbl{opacity:1;transform:translate(0,-50%)}
+@keyframes igshine{0%,55%{background-position:-120% 0}85%,100%{background-position:220% 0}}
+@keyframes igwig{0%,88%,100%{transform:none}90%{transform:rotate(12deg) scale(1.06)}93%{transform:rotate(-10deg) scale(1.06)}96%{transform:rotate(6deg)}}
+/* la burbuja de WhatsApp sale a la izquierda para no tapar el botón de Instagram */
+@media (min-width:981px){
+  .wa-tip{right:92px;bottom:80px;border-radius:16px 16px 4px 16px}
+  .wa-tip::after{right:-6px;bottom:18px}
+}
+@media (max-width:980px){
+  .fab-ig{display:none!important}
+  .mb--ig svg{stroke:url(#igGrad)}
+  .mb--ig svg circle[fill]{fill:#D62976}
+}
+@media (prefers-reduced-motion:reduce){
+  .fab-ig,.fab-ig::before,.fab-ig::after,.fab-ig__dot,.st-stage__glow,.st-c:hover .st-c__ring,.st-c.is-live .st-c__ring,.st-c__ring img{animation:none!important}
+}
+@media print{.fab-ig{display:none}}
